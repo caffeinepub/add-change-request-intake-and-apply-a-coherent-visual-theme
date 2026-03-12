@@ -1,0 +1,17 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, theme provider, and authentication-wrapped change requests page as the default route.",
+  "frontend/src/components/layout/AppShell.tsx": "Application shell layout component providing consistent header with branding and login button, main content area, and footer with attribution and social links.",
+  "frontend/src/components/layout/Section.tsx": "Reusable section wrapper component for consistent vertical spacing and container width across pages.",
+  "frontend/src/components/auth/LoginButton.tsx": "Login/logout button component using Internet Identity with loading states and query cache clearing on logout.",
+  "frontend/src/components/auth/RequireAuthenticated.tsx": "Authentication gate component that shows loading skeleton during initialization, access denied screen when not authenticated, or renders children when authenticated.",
+  "frontend/src/components/auth/AccessDeniedScreen.tsx": "Access denied screen with centered card prompting users to log in with Internet Identity to access the change request system.",
+  "frontend/src/pages/ChangeRequestsPage.tsx": "Main change requests page with tabbed interface for submitting new requests and viewing existing requests.",
+  "frontend/src/features/changeRequests/changeRequestCodec.ts": "Codec utilities for encoding/decoding change request data (title, details, pageRef, createdAt) into the backend's description string field with fallback parsing for legacy data.",
+  "frontend/src/features/changeRequests/hooks/useSubmitChangeRequest.ts": "React Query mutation hook for submitting change requests with encoded data, success toast notifications, and error handling.",
+  "frontend/src/features/changeRequests/hooks/useChangeRequests.ts": "React Query hook for fetching and parsing all change requests from the backend, sorted by creation date (most recent first).",
+  "frontend/src/features/changeRequests/components/ChangeRequestForm.tsx": "Form component for submitting change requests with title, details, and optional page reference fields, including validation and loading states.",
+  "frontend/src/features/changeRequests/components/ChangeRequestList.tsx": "List component displaying all change requests with status badges, creation dates, page references, and appropriate loading/empty/error states.",
+  "frontend/src/index.css": "Global styles with OKLCH-based color system featuring refined neutral palette with subtle purple accents in light mode and deep rich tones with vibrant purple accents in dark mode.",
+  "frontend/tailwind.config.js": "Tailwind configuration with extended container padding, Inter font family, custom shadows, and OKLCH color token mappings for consistent theming.",
+  "frontend/src/lib/utils.ts": "Utility function for merging Tailwind CSS classes using clsx and tailwind-merge."
+}

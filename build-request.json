@@ -1,0 +1,60 @@
+{
+  "kind": "build_request",
+  "title": "Add change-request intake and apply a coherent visual theme",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Establish and apply a single coherent visual theme across the frontend (colors, typography, spacing, component styling) suitable for a general-purpose website refresh, and ensure it is used consistently on all existing and newly added pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "I have this website already, can you change some parts of it?"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A single theme (palette + typography scale + spacing rules) is defined and consistently applied across the app UI.",
+        "All user-facing text added by this change is in English.",
+        "No edits are made to any paths listed in SYSTEM_CONTEXT.frontend.immutablePaths; composition/wrapping is used instead."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Add a 'Change Requests' feature so the site owner can submit a list of requested website changes from within the app, and view previously submitted requests.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "I have this website already, can you change some parts of it?"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Frontend: A page or dialog allows submitting a change request with at least: title, details/description, and optional page/area reference.",
+        "Backend: Change requests are persisted in the single Motoko main actor and can be listed later.",
+        "Frontend: A list view shows submitted change requests (most recent first) and displays title, created date/time, and status (at minimum: Submitted).",
+        "Submitting and loading states are handled; errors are surfaced in English.",
+        "No external services (email/SMS/third-party DB) are used; persistence is on-canister."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor with all logic in backend/main.mo (no additional backend services).",
+    "Generate backend/migration.mo only if an upgrade requires state migration (conditional migration policy).",
+    "Do not modify any frontend files under SYSTEM_CONTEXT.frontend.immutablePaths; integrate via new components/hooks/pages instead.",
+    "Use the existing stack: React + TypeScript + Tailwind + shadcn/ui + React Query (no Next.js, no external DB, no third-party auth besides Internet Identity)."
+  ],
+  "nonGoals": [
+    "Implementing the specific website part changes themselves (the requested modifications are not specified yet).",
+    "Adding third-party integrations for ticketing, chat, email, or notifications.",
+    "Real-time updates via WebSockets/push notifications."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

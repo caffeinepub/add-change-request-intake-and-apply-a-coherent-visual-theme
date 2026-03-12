@@ -1,0 +1,56 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-establish-and-apply-a-single-coherent-visual-theme-across-the-frontend-colors-typography-spacing-component-styling-suitable-for-a-general-purpose-website-refresh-and-ensure-it-is-used-consistently-on-all-existing-and-newly-added-pages",
+      "featureTitle": "Establish and apply a single coherent visual theme across the frontend (colors, typography, spacing, component styling) suitable for a general-purpose website refresh, and ensure it is used consistently on all existing and newly added pages.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/AppShell.tsx",
+        "frontend/src/components/layout/Section.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-change-requests-feature-so-the-site-owner-can-submit-a-list-of-requested-website-changes-from-within-the-app-and-view-previously-submitted-requests",
+      "featureTitle": "Add a 'Change Requests' feature so the site owner can submit a list of requested website changes from within the app, and view previously submitted requests.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/AccessDeniedScreen.tsx",
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/components/auth/RequireAuthenticated.tsx",
+        "frontend/src/features/changeRequests/changeRequestCodec.ts",
+        "frontend/src/features/changeRequests/components/ChangeRequestForm.tsx",
+        "frontend/src/features/changeRequests/components/ChangeRequestList.tsx",
+        "frontend/src/features/changeRequests/hooks/useChangeRequests.ts",
+        "frontend/src/features/changeRequests/hooks/useSubmitChangeRequest.ts",
+        "frontend/src/pages/ChangeRequestsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

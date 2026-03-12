@@ -1,0 +1,121 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-07T16:09:17.831Z",
+  "summary": "Implemented a Change Requests UI (form + list) and added a CSS variable-based theme foundation, plus a Motoko backend actor with change-request APIs. However, some REQ-2 acceptance criteria are only partially met (notably persistence and required fields), and several unrequested features (admin access control, status update APIs, routing/theme libs, footer/social UI) were added.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Theme is consistently applied across all existing and newly added pages.",
+      "reason": "The diff only shows new components/pages and a new index.css theme definition; there are no modifications to existing pages/components to demonstrate app-wide consistent application beyond the newly added AppShell/ChangeRequests page. With only additions shown, consistency across pre-existing UI cannot be verified from the diff summary.",
+      "evidence": [
+        "frontend/src/index.css",
+        "frontend/src/components/layout/AppShell.tsx",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Backend persists change requests on-canister so they can be listed later.",
+      "reason": "The backend stores change requests in a non-stable in-memory List (`let changeRequests = List.empty<ChangeRequest>()`), with no `stable var` or other upgrade-safe persistence shown. This suggests requests may be lost on upgrade/reinstall and does not clearly satisfy persistence expectations.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Frontend submission includes at least: title, details/description, and optional page/area reference; backend supports this shape.",
+      "reason": "Backend API `submitChangeRequest` only accepts a single `description : Text`. The frontend encodes title/details/pageRef into the description string via a custom codec, rather than persisting explicit structured fields. If the requirement expects these fields to be first-class backend data, this is not implemented.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/features/changeRequests/changeRequestCodec.ts",
+        "frontend/src/features/changeRequests/hooks/useSubmitChangeRequest.ts"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "List view shows submitted change requests with title, created date/time, and status (at minimum: Submitted).",
+      "reason": "The list UI appears to display these fields, but the file is truncated before showing the details rendering and full card content, so complete compliance cannot be confirmed from the provided diff summary alone.",
+      "evidence": [
+        "frontend/src/features/changeRequests/components/ChangeRequestList.tsx (truncated)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Admin-only authorization model for submitting/viewing/updating change requests (AccessControl + admin token initialization).",
+      "reason": "REQ-2 specifies a site owner can submit/view; it does not require admin-role enforcement, secret-token initialization via URL, or authorization mixins.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/utils/urlParams.ts (truncated)"
+      ]
+    },
+    {
+      "description": "Backend APIs to update change-request status and query by status.",
+      "reason": "REQ-2 only requires submitting and listing requests; status updates and status-filter endpoints were not requested.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Authentication gating UI (RequireAuthenticated, AccessDeniedScreen, LoginButton) and explicit Internet Identity login flow for accessing the feature.",
+      "reason": "BuildRequest constraints allow Internet Identity, but REQ-2 does not ask for adding authentication/authorization UI flows as part of the Change Requests feature.",
+      "evidence": [
+        "frontend/src/components/auth/RequireAuthenticated.tsx",
+        "frontend/src/components/auth/AccessDeniedScreen.tsx",
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts (truncated)"
+      ]
+    },
+    {
+      "description": "Adoption of TanStack Router for routing and routing structure that routes '/' directly to ChangeRequestsPage.",
+      "reason": "Routing changes were not requested in REQ-1/REQ-2; this is additional application structure beyond the requested feature/theme.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "description": "Theme toggling infrastructure via next-themes ThemeProvider.",
+      "reason": "REQ-1 asks for a coherent theme, but does not request system theme switching or adding next-themes specifically.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "description": "AppShell footer with social icons and external link branding.",
+      "reason": "Not required by REQ-1 or REQ-2; this is additional UI content.",
+      "evidence": [
+        "frontend/src/components/layout/AppShell.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/auth/AccessDeniedScreen.tsx",
+    "frontend/src/components/auth/LoginButton.tsx",
+    "frontend/src/components/auth/RequireAuthenticated.tsx",
+    "frontend/src/components/layout/AppShell.tsx",
+    "frontend/src/components/layout/Section.tsx",
+    "frontend/src/features/changeRequests/changeRequestCodec.ts",
+    "frontend/src/features/changeRequests/components/ChangeRequestForm.tsx",
+    "frontend/src/features/changeRequests/components/ChangeRequestList.tsx",
+    "frontend/src/features/changeRequests/hooks/useChangeRequests.ts",
+    "frontend/src/features/changeRequests/hooks/useSubmitChangeRequest.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/utils.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/ChangeRequestsPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

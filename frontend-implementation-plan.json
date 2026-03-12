@@ -1,0 +1,106 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Change Requests intake UI + consistent themed frontend",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Define and apply a single coherent visual theme across the frontend using Tailwind + shadcn/ui tokens and shared layout patterns.",
+      "acceptanceCriteria": [
+        "A single theme (palette + typography scale + spacing rules) is defined and consistently applied across the app UI.",
+        "All user-facing text added by this change is in English.",
+        "No edits are made to any paths listed in SYSTEM_CONTEXT.frontend.immutablePaths; composition/wrapping is used instead."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create a single source of truth for theme tokens (CSS variables for shadcn/ui colors, radii) plus global typography and spacing defaults, ensuring consistent base styling across all pages."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Align Tailwind theme extension to the chosen design system (colors via CSS vars already referenced, consistent container/spacing, and typography defaults) so all UI uses one coherent theme."
+        },
+        {
+          "path": "frontend/src/components/layout/AppShell.tsx",
+          "operation": "create",
+          "description": "Add an app-level layout wrapper that applies consistent page spacing, max-width container rules, and shared header/footer styling so existing and new pages can be wrapped without modifying immutable pages."
+        },
+        {
+          "path": "frontend/src/components/layout/Section.tsx",
+          "operation": "create",
+          "description": "Add a small layout primitive for consistent vertical rhythm (section padding/margins) and typographic hierarchy so new UI stays visually consistent."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap routed content (existing and new) with AppShell (composition-only) so the theme, typography, and spacing conventions are consistently applied across all pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Add a Change Requests UI to submit and browse requests using authenticated access, React Query data fetching, and shadcn/ui form components.",
+      "acceptanceCriteria": [
+        "Frontend: A page or dialog allows submitting a change request with at least: title, details/description, and optional page/area reference.",
+        "Backend: Change requests are persisted in the single Motoko main actor and can be listed later.",
+        "Frontend: A list view shows submitted change requests (most recent first) and displays title, created date/time, and status (at minimum: Submitted).",
+        "Submitting and loading states are handled; errors are surfaced in English.",
+        "No external services (email/SMS/third-party DB) are used; persistence is on-canister."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/changeRequests/changeRequestCodec.ts",
+          "operation": "create",
+          "description": "Implement a frontend-only encoding/decoding layer that stores title/details/pageRef/createdAt within the backend-supported ChangeRequest.description string and can parse it back for display (fallback to plain text if legacy/unparseable)."
+        },
+        {
+          "path": "frontend/src/features/changeRequests/hooks/useSubmitChangeRequest.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook that calls backendInterface.submitChangeRequest and handles submitting state + English error messages; use the authorization (selected component: authorization) login requirement by checking identity/actor availability before allowing submission. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/changeRequests/hooks/useChangeRequests.ts",
+          "operation": "create",
+          "description": "Create React Query hooks to load change requests from backendInterface.getAllChangeRequests, sort most-recent-first (using decoded createdAt when available), and map backend statuses to UI labels (at minimum showing 'Submitted' for pending)."
+        },
+        {
+          "path": "frontend/src/features/changeRequests/components/ChangeRequestForm.tsx",
+          "operation": "create",
+          "description": "Build the submit form UI with fields for title, details/description, and optional page/area reference; use shadcn/ui (selected component: shadcn-ui) form inputs and buttons for consistent styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/changeRequests/components/ChangeRequestList.tsx",
+          "operation": "create",
+          "description": "Build a list view that renders submitted change requests with title, created date/time, and status badge, with loading/empty/error states in English; use shadcn/ui (selected component: shadcn-ui) Card/Badge/Skeleton-like patterns where available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ChangeRequestsPage.tsx",
+          "operation": "create",
+          "description": "Create a dedicated Change Requests page that combines the form + list and uses the shared AppShell/Section theme layout for consistent spacing and typography."
+        },
+        {
+          "path": "frontend/src/components/auth/RequireAuthenticated.tsx",
+          "operation": "create",
+          "description": "Add a small auth gate that requires Internet Identity login before showing application data and otherwise renders a login prompt; integrate with the authorization (selected component: authorization) guidance about not showing application data when logged out. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Add a reusable Login/Logout button using the existing useInternetIdentity hook and clear React Query cache on logout; follow authorization (selected component: authorization) UI guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/AccessDeniedScreen.tsx",
+          "operation": "create",
+          "description": "Add an AccessDenied screen component for unauthorized access attempts (English messaging) consistent with the app theme; align with authorization (selected component: authorization) Access Control UI guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the new ChangeRequestsPage into the app navigation/routing and ensure it is wrapped with RequireAuthenticated (and, if appropriate for 'site owner', an admin check using backendInterface.isCallerAdmin) while keeping public/other existing areas accessible per BuildRequest constraints."
+        }
+      ]
+    }
+  ]
+}
